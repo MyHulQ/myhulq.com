@@ -24,5 +24,7 @@ Your post starts here. Leave an empty line between paragraphs.
 
 4. Click **Commit changes**. The post is live at myhulq.com/blog in about a minute.
 
+Discussion: every post ends with a "Discuss this post" button. It opens the community group (groups.google.com/g/myhulq-community). To point it at the post's own conversation, start a conversation in the group with the post's title, copy its link, and add `discussion: <link>` to the post's top block.
+
 To keep a post unpublished, put it in a `_drafts` folder instead of `_posts`.
 To add a photo, upload it into `assets/img/` and write `![what the photo shows](/assets/img/photo.jpg)`.

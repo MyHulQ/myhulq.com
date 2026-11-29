@@ -63,6 +63,29 @@ a:focus-visible { outline: 3px solid var(--glow); outline-offset: 2px; border-ra
 .post .body hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 .back { font-weight: 600; text-decoration: none; }
 
+/* Buttons, community, discussion */
+.btn {
+  display: inline-block; font-weight: 600; font-size: 0.95rem; text-decoration: none;
+  color: var(--ground); background: var(--ink); border: 1px solid var(--ink);
+  border-radius: 6px; padding: 0.65rem 1.1rem;
+}
+.btn:hover { background: var(--glow-ink); border-color: var(--glow-ink); }
+.btn.ghost { color: var(--ink); background: transparent; border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--ink); background: transparent; }
+.btn:focus-visible { outline: 3px solid var(--glow); outline-offset: 2px; }
+.community { margin-top: 2.5rem; max-width: 62ch; }
+.community .join { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.community .note { color: var(--muted); margin: 1rem 0 0; }
+.community code { font-family: var(--body); font-weight: 600; color: var(--ink); }
+.community h2 { font-family: var(--display); font-weight: 400; font-size: 1.6rem; margin: 2.75rem 0 0.75rem; }
+.community ul { padding-left: 1.2rem; margin: 0 0 1rem; }
+.community li { margin-bottom: 0.5rem; }
+.care, .discuss {
+  background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--glow);
+  border-radius: 6px; padding: 1.25rem 1.35rem; margin-top: 2.5rem;
+}
+.discuss p { margin: 0 0 0.9rem; }
+
 footer {
   border-top: 1px solid var(--line); padding-top: 1.25rem; font-size: 0.85rem; color: var(--muted);
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem;

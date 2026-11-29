@@ -10,5 +10,9 @@ layout: default
   <div class="body">
 {{ content }}
   </div>
+  <aside class="discuss">
+    <p><strong>What did this bring up for you?</strong> Share it with the community.</p>
+    <a class="btn" href="{{ page.discussion | default: site.community_url }}">Discuss this post</a>
+  </aside>
   <p><a class="back" href="/blog/">← All posts</a></p>
 </article>

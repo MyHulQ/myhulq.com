@@ -3,6 +3,8 @@ description: myHulQ measures how much you allow happiness to happen to you.
 url: https://myhulq.com
 permalink: /blog/:year/:month/:title/
 timezone: Asia/Kolkata
+community_url: https://groups.google.com/g/myhulq-community
+community_email: myhulq-community@googlegroups.com
 markdown: kramdown
 plugins:
   - jekyll-feed
