@@ -1,0 +1,16 @@
+title: myHulQ
+description: myHulQ measures how much you allow happiness to happen to you.
+url: https://myhulq.com
+permalink: /blog/:year/:month/:title/
+timezone: Asia/Kolkata
+markdown: kramdown
+plugins:
+  - jekyll-feed
+feed:
+  path: feed.xml
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+exclude:
+  - WRITING.md
+  - README.md

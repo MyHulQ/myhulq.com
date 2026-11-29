@@ -1,0 +1,25 @@
+---
+layout: default
+title: Blog
+description: Thoughts, stories and the people who help happiness happen.
+---
+<section class="intro">
+  <h1>Blog</h1>
+  <p>Thoughts, stories and the people who help happiness happen.</p>
+</section>
+
+{% if site.posts.size > 0 %}
+<ul class="posts" style="margin-top:2.5rem">
+  {% for post in site.posts %}
+  <li>
+    <a href="{{ post.url }}">
+      <span class="meta">{{ post.date | date: "%-d %B %Y" }}{% if post.author %} · {{ post.author }}{% endif %}</span>
+      <span class="t">{{ post.title }}</span>
+      <span class="ex">{{ post.description | default: post.excerpt | strip_html | truncate: 180 }}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty" style="margin-top:2.5rem">The first posts are on their way.</p>
+{% endif %}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% if page.title %}{{ page.title }} · {% endif %}myHulQ</title>
+<meta name="description" content="{{ page.description | default: page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 }}">
+<meta property="og:title" content="{{ page.title | default: 'myHulQ' }}">
+<meta property="og:description" content="{{ page.description | default: page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 }}">
+<meta property="og:image" content="{{ '/icon-512.png' | absolute_url }}">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/icon-512.png">
+<link rel="alternate" type="application/atom+xml" title="myHulQ blog" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/blog.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <a class="home" href="/" aria-label="myHulQ home">{% include wordmark.svg %}</a>
+    <nav aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/blog/"{% if page.url contains '/blog/' %} aria-current="page"{% endif %}>Blog</a>
+    </nav>
+  </header>
+
+  <main>
+{{ content }}
+  </main>
+
+  <footer>
+    <span>© {{ 'now' | date: '%Y' }} myHulQ</span>
+    <span><a href="/feed.xml">RSS</a> · Happiness Quotient in yoUr Life</span>
+  </footer>
+</div>
+</body>
+</html>
