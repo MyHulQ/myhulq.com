@@ -137,7 +137,7 @@ body {
 .horizon { cursor: pointer; }
 /* Redraw. Scene 1: only the sun and the bare globe. The globe turns (the sun never moves) until the side with the mountains faces us; then the strokes and pines are revealed. */
 .horizon .globe { fill: var(--ground); stroke: var(--ink); stroke-width: 2; }
-.horizon .meridians { fill: none; stroke: var(--muted); stroke-width: 1; opacity: 0.3; }
+.horizon .meridians { display: none; }
 .horizon .spin { fill: none; stroke: var(--muted); stroke-width: 1.2; opacity: 0; }
 .horizon.play .meridians { opacity: 0; }
 .horizon.play .front { animation: draw 1.6s ease-in-out 2.3s both; }
@@ -335,7 +335,7 @@ footer {
         <circle class="disc" cx="598" cy="200" r="38"/>
       </g>
       <g class="earth">
-      <circle class="globe" cx="360" cy="60200" r="60000"/>
+      <circle class="globe" cx="360" cy="60200" r="60000"><animate class="g-r" attributeName="r" begin="indefinite" dur="2.2s" fill="freeze" values="1400.0;1426.6;1509.3;1657.9;1891.0;2239.4;2753.5;3515.4;4659.9;6413.5;9165.2;13097.3;18026.2;23894.9;30506.1;37510.1;44421.1;50665.3;55655.8;58883.2;60000.0"/><animate attributeName="cy" begin="indefinite" dur="2.2s" fill="freeze" values="1600.0;1626.6;1709.3;1857.9;2091.0;2439.4;2953.5;3715.4;4859.9;6613.5;9365.2;13297.3;18226.2;24094.9;30706.1;37710.1;44621.1;50865.3;55855.8;59083.2;60200.0"/><animateTransform attributeName="transform" type="rotate" begin="indefinite" dur="2.2s" fill="freeze" values="-6 360 200;0 360 200" keyTimes="0;1" calcMode="spline" keySplines="0.45 0 0.55 1"/></circle>
       <path class="spin" d=""/>
       <path class="meridians" d="M-440 200 L-412.0 258 M-360 200 L-334.8 258 M-280 200 L-257.6 258 M-200 200 L-180.4 258 M-120 200 L-103.2 258 M-40 200 L-26.0 258 M40 200 L51.2 258 M120 200 L128.4 258 M200 200 L205.6 258 M280 200 L282.8 258 M360 200 L360.0 258 M440 200 L437.2 258 M520 200 L514.4 258 M600 200 L591.6 258 M680 200 L668.8 258 M760 200 L746.0 258 M840 200 L823.2 258 M920 200 L900.4 258 M1000 200 L977.6 258 M1080 200 L1054.8 258 M1160 200 L1132.0 258"/>
       <path class="front" pathLength="1" d="M0 72 L12 60 L36 83 L56 95 L87 107 L114 115 L153 123 L180 134 L204 149 L231 161 L270 177 L309 188 L336 200"/>
@@ -442,22 +442,31 @@ footer {
     requestAnimationFrame(frame);
   }
 
-  function play() {
-    if (busy || reduce) return;
+  var anims = hz.querySelectorAll('.globe animate, .globe animateTransform');
+  function animateGlobe() {
+    for (var i = 0; i < anims.length; i++) { try { anims[i].beginElement(); } catch (e) {} }
+  }
+  // user = true when tapped or hovered: play even if the device asks for reduced motion
+  function play(user) {
+    if (busy || (reduce && user !== true)) return;
     busy = true;
     hz.classList.remove('play');
     void hz.getBoundingClientRect();
     hz.classList.add('play');
     animateGlobe();
-    setTimeout(function () {
-      hz.classList.remove('play');
-      setGlobe(RF); globe.removeAttribute('transform');
-      busy = false;
-    }, 7500);
+    setTimeout(function () { hz.classList.remove('play'); busy = false; }, 7500);
   }
-  play();
-  hz.addEventListener('mouseenter', play);
-  hz.addEventListener('click', play);
+  // start only when the page is actually on screen
+  function startWhenVisible() {
+    if (document.visibilityState === 'hidden') {
+      document.addEventListener('visibilitychange', function once() {
+        if (document.visibilityState !== 'hidden') { document.removeEventListener('visibilitychange', once); play(); }
+      });
+    } else { play(); }
+  }
+  startWhenVisible();
+  hz.addEventListener('mouseenter', function () { play(true); });
+  hz.addEventListener('click', function () { play(true); });
 })();
 (function () {
   var btn = document.getElementById('copy-mail');
